@@ -353,15 +353,24 @@
   // Waitlist (hero and bottom forms): saves the email through the PointMan backend.
   // Picking "Android" adds -android to the source, so those people get the web
   // launch email instead of an iPhone TestFlight invite.
+  // Ad tracking: a link like pointman-coaching.com/?src=ig-a puts "ig-a:" in front
+  // of the source, so the waitlist table shows which ad each sign-up came from.
+  // Kept for the browser tab, so it still counts if they scroll or reload first.
   (function(){
     var ENDPOINT='https://qungmktbqcsebmmdpqvy.supabase.co/functions/v1/join-waitlist';
+    var src='';
+    try{
+      var q=new URLSearchParams(location.search), v=(q.get('src')||q.get('utm_content')||'').toLowerCase();
+      if(/^[a-z0-9-]{1,16}$/.test(v)) sessionStorage.setItem('pm_src',v);
+      src=sessionStorage.getItem('pm_src')||'';
+    }catch(_){}
     document.querySelectorAll('form.waitlist').forEach(function(f){
       var m=f.nextElementSibling;
       f.addEventListener('submit',function(e){
         e.preventDefault();
         var btn=f.querySelector('button'), email=f.email.value.trim(), android=f.device.value==='android';
         btn.disabled=true; m.textContent='Adding you...';
-        fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:(f.closest('#join')?'landing':'landing-hero')+(android?'-android':'')})})
+        fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:(src?src+':':'')+(f.closest('#join')?'landing':'landing-hero')+(android?'-android':'')})})
           .then(function(r){ if(!r.ok) throw new Error(r.status); f.reset(); m.textContent=android?"You're on the list. We'll email you the link to the web version.":"You're on the list. Watch your inbox for an invite."; })
           .catch(function(){ m.textContent='Something went wrong. Please try again in a minute.'; })
           .finally(function(){ btn.disabled=false; });
