@@ -371,7 +371,7 @@
         var btn=f.querySelector('button'), email=f.email.value.trim(), android=f.device.value==='android';
         btn.disabled=true; m.textContent='Adding you...';
         fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:(src?src+':':'')+(f.closest('#join')?'landing':'landing-hero')+(android?'-android':'')})})
-          .then(function(r){ if(!r.ok) throw new Error(r.status); f.reset(); m.textContent=android?"You're on the list. We'll email you the link to the web version.":"You're on the list. Watch your inbox for an invite."; })
+          .then(function(r){ if(!r.ok) throw new Error(r.status); f.reset(); m.textContent="Thank you for signing up! You're on the list. We just sent you a thank-you email"+(android?", and we'll email you the web version when your spot opens":"")+". If you don't see it, check your spam folder."; })
           .catch(function(){ m.textContent='Something went wrong. Please try again in a minute.'; })
           .finally(function(){ btn.disabled=false; });
       });
