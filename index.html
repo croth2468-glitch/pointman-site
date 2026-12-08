@@ -30,7 +30,7 @@
   .btn:hover{background:var(--green-d);transform:translateY(-2px)}
   .btn:disabled{opacity:.7;transform:none}
   .btn.beta{margin:6px 0 4px}.or{color:var(--muted);font-size:15px;margin:14px 0 10px}
-  .get{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.get .btn{padding:16px 28px;font-size:17px}.get .btn.alt{background:var(--card);color:var(--green);border:2px solid var(--green)}.tfnote{color:var(--muted);font-size:13px;margin:0 0 18px}.or{color:var(--muted);font-size:15px;font-weight:600;margin:6px 0 10px}
+  .get{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.get .btn{padding:16px 28px;font-size:17px}.get .btn.alt{background:var(--card);color:var(--green);border:2px solid var(--green)}.tfsteps{text-align:left;display:inline-block;margin:2px 0 6px;padding-left:22px;color:var(--text);font-size:15px;line-height:1.6}.tfsteps a{color:var(--green);font-weight:700}.tfnote{color:var(--muted);font-size:13px;margin:0 0 18px}.or{color:var(--muted);font-size:15px;font-weight:600;margin:6px 0 10px}
   @media(max-width:860px){.get{justify-content:center}}
   .btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green);padding:10px 20px}
   .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 48px}
@@ -167,7 +167,8 @@
       <h1>Your next step <em>starts here.</em></h1>
       <p class="sub">Tell PointMan what you've liked, what you're good at and what you'd rather avoid. It shows you career paths that fit and builds a step-by-step plan with you.</p>
       <div class="get"><a class="btn" href="https://testflight.apple.com/join/UYXFVtMg" data-go="iphone">Get it on iPhone</a><a class="btn alt" href="app/" data-go="web">Use it on the web</a></div>
-      <p class="tfnote">iPhone opens Apple's free TestFlight app. Install it if asked, then tap Install. Android and computers: use the web version.</p>
+      <ol class="tfsteps"><li>Install Apple's free <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight app</a>.</li><li>Come back here and tap <b>Get it on iPhone</b>.</li><li>Tap <b>Accept</b>, then <b>Install</b>. No code needed.</li></ol>
+      <p class="tfnote">If TestFlight asks for a "redeem code", close it and tap Get it on iPhone again. Android and computers: use the web version.</p>
       <p class="or">Or email me the link:</p>
       <form class="signup waitlist">
       <fieldset class="device"><legend>My phone:</legend><label><input type="radio" name="device" value="ios" checked><span>iPhone</span></label><label><input type="radio" name="device" value="android"><span>Android</span></label></fieldset>
@@ -320,7 +321,7 @@
     <details><summary>Who is PointMan for?</summary><p>Anyone figuring out what's next: people choosing what to study, looking for a first job, or ready for a change.</p></details>
     <details><summary>Does it remember me?</summary><p>Yes. PointMan keeps your profile and conversation history so advice builds on what you've already shared.</p></details>
     <details><summary>What is a guide?</summary><p>A short adaptive question session that turns into a personal plan with concrete steps. You can make a new one any time.</p></details>
-    <details><summary>When can I try it?</summary><p>Right now. The free beta is live for the first 100 people. On iPhone, <a href="https://testflight.apple.com/join/UYXFVtMg">get it through TestFlight</a>. On Android or a computer, <a href="app/">use the web version</a>.</p></details>
+    <details><summary>When can I try it?</summary><p>Right now. The free beta is live for the first 100 people. On iPhone, install Apple's free TestFlight app, then <a href="https://testflight.apple.com/join/UYXFVtMg">tap this link</a> and tap Accept, then Install. No code needed. On Android or a computer, <a href="app/">use the web version</a>.</p></details>
     <details><summary>Is there an Android app?</summary><p>An Android app is coming soon. Until then, PointMan has a web version that works on Android phones and computers. <a href="app/">Open the web version</a>.</p></details>
     <details><summary>How much does it cost?</summary><p>It's free during the beta.</p></details>
     <details><summary>What happens to my information?</summary><p>Your profile and chats are used only to give you better career advice. We don't sell your data, and you can delete your account from inside the app.</p></details>
@@ -330,6 +331,7 @@
     <h2>The beta is live. Try PointMan free.</h2>
     <p>Open to the first 100 people. The Android app is coming soon, and Android users get the web version until then.</p>
     <div class="get" style="justify-content:center"><a class="btn" href="https://testflight.apple.com/join/UYXFVtMg" data-go="iphone">Get it on iPhone</a><a class="btn alt" href="app/" data-go="web">Use it on the web</a></div>
+    <p style="font-size:14px;margin:4px auto 16px">iPhone: install the free TestFlight app first, then tap Get it on iPhone and tap Accept, then Install. No code needed.</p>
     <p class="or">Or email me the link:</p>
     <form class="signup waitlist">
       <fieldset class="device"><legend>My phone:</legend><label><input type="radio" name="device" value="ios" checked><span>iPhone</span></label><label><input type="radio" name="device" value="android"><span>Android</span></label></fieldset>
