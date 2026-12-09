@@ -24,7 +24,7 @@
   nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
   nav .links{display:flex;gap:26px;align-items:center}
   nav .links a.l{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
-  @media(max-width:700px){nav .links a.l{display:none}}
+  @media(max-width:700px){nav .links{gap:14px}nav .links a.l{display:none}nav .links a.l.rm{display:inline}nav .links .btn.ghost{padding:8px 14px;font-size:15px;white-space:nowrap}.logo{font-size:19px;gap:8px}nav{gap:12px}}@media(max-width:374px){.logo b{display:none}}
   .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.3px;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",sans-serif}.logo img{border-radius:10px}.logo span{color:var(--green)}
   .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;border:0;font-size:16px;cursor:pointer;transition:transform .15s,background .15s;font-family:inherit}
   .btn:hover{background:var(--green-d);transform:translateY(-2px)}
@@ -161,7 +161,7 @@
 <div class="banner" id="banner" hidden></div>
 <header class="top"><div class="wrap"><nav>
   <div class="logo"><img src="logo.svg" alt="" width="36" height="36"><b style="font-weight:inherit">Point<span>Man</span></b></div>
-  <div class="links"><a class="l" href="#how">How it works</a><a class="l" href="#roadmap">Roadmap</a><a class="l" href="#why">Why PointMan</a><a class="l" href="#faq">FAQ</a><a class="btn ghost" href="#join">Get the app</a></div>
+  <div class="links"><a class="l" href="#how">How it works</a><a class="l rm" href="roadmap.html">Roadmap</a><a class="l" href="#why">Why PointMan</a><a class="l" href="#faq">FAQ</a><a class="btn ghost" href="#join">Get the app</a></div>
 </nav></div></header>
 
 <div class="wrap">
@@ -298,19 +298,6 @@
     </div>
   </section>
 
-  <section id="roadmap" class="rv">
-    <p class="eyebrow">Roadmap</p>
-    <h2>What's coming next.</h2>
-    <p class="lead">Everything above works today. These are the big ideas we're building toward next. None of them are in the app yet, and beta testers help decide what comes first.</p>
-    <div class="grid road">
-      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>2-minute daily lessons</h3><p>Short daily lessons on how people in the field you're exploring actually talk and work, so you can talk shop before you get there.</p></div>
-      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>Weekly missions</h3><p>Three small steps each week, pulled from your plan, with ranks you earn as you keep going.</p></div>
-      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>Practice conversations</h3><p>Rehearse a coffee chat or an interview out loud before the real one, and get pointers after.</p></div>
-      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l6-6 4 4 6-8"/><path d="M15 10h5v5"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>Guides for your first 90 days</h3><p>Once you land somewhere, plans for settling in, doing good work and growing in your field.</p></div>
-    </div>
-    <div class="road-cta"><a class="btn ghost" href="mailto:info@pointman-coaching.com?subject=PointMan%20roadmap%20idea">Tell us what you want next</a><span>No dates promised. We ship things when they work.</span></div>
-  </section>
-
   <section id="why" class="rv">
     <p class="eyebrow">Why PointMan</p>
     <h2>Not another career quiz.</h2>
@@ -359,7 +346,7 @@
     <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
     <div class="note">No spam. Just your link and launch news. Unsubscribe anytime. By signing up you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.</div>
   </div>
-  <footer>© 2026 Pointman Coaching LLC · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="privacy.html#contact">Contact</a> · <a href="https://www.instagram.com/pointman_coaching/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@pointman_coaching" rel="noopener">TikTok</a></footer>
+  <footer>© 2026 Pointman Coaching LLC · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="roadmap.html">Roadmap</a> · <a href="privacy.html#contact">Contact</a> · <a href="https://www.instagram.com/pointman_coaching/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@pointman_coaching" rel="noopener">TikTok</a></footer>
 </div>
 <script>
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
