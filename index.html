@@ -151,13 +151,17 @@
   footer a{color:inherit}
   .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.strip div{animation:none}html{scroll-behavior:auto}}
+  .soon-tag{display:inline-block;margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green-d);background:var(--soft);padding:4px 10px;border-radius:999px}
+  @media(prefers-color-scheme:dark){.soon-tag{color:var(--lime)}}
+  .road .card{display:flex;flex-direction:column}.road .top{display:flex;align-items:center;gap:12px}
+  .road-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
 <div class="banner" id="banner" hidden></div>
 <header class="top"><div class="wrap"><nav>
   <div class="logo"><img src="logo.svg" alt="" width="36" height="36"><b style="font-weight:inherit">Point<span>Man</span></b></div>
-  <div class="links"><a class="l" href="#how">How it works</a><a class="l" href="#why">Why PointMan</a><a class="l" href="#faq">FAQ</a><a class="btn ghost" href="#join">Get the app</a></div>
+  <div class="links"><a class="l" href="#how">How it works</a><a class="l" href="#roadmap">Roadmap</a><a class="l" href="#why">Why PointMan</a><a class="l" href="#faq">FAQ</a><a class="btn ghost" href="#join">Get the app</a></div>
 </nav></div></header>
 
 <div class="wrap">
@@ -292,6 +296,19 @@
       <div class="shot"><div class="phone"><img src="shot-guide.png" alt="A guide question card" loading="lazy"></div><h3>Guides</h3><p>Answer a few questions, or explain in your own words.</p></div>
       <div class="shot"><div class="phone"><img src="shot-chat.png" alt="Chat with the PointMan advisor" loading="lazy"></div><h3>Your advisor</h3><p>Ask anything. It already knows you.</p></div>
     </div>
+  </section>
+
+  <section id="roadmap" class="rv">
+    <p class="eyebrow">Roadmap</p>
+    <h2>What's coming next.</h2>
+    <p class="lead">Everything above works today. These are the big ideas we're building toward next. None of them are in the app yet, and beta testers help decide what comes first.</p>
+    <div class="grid road">
+      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>2-minute daily lessons</h3><p>Short daily lessons on how people in the field you're exploring actually talk and work, so you can talk shop before you get there.</p></div>
+      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>Weekly missions</h3><p>Three small steps each week, pulled from your plan, with ranks you earn as you keep going.</p></div>
+      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>Practice conversations</h3><p>Rehearse a coffee chat or an interview out loud before the real one, and get pointers after.</p></div>
+      <div class="card"><div class="top"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l6-6 4 4 6-8"/><path d="M15 10h5v5"/></svg></div><span class="soon-tag">Coming soon</span></div><h3>Guides for your first 90 days</h3><p>Once you land somewhere, plans for settling in, doing good work and growing in your field.</p></div>
+    </div>
+    <div class="road-cta"><a class="btn ghost" href="mailto:info@pointman-coaching.com?subject=PointMan%20roadmap%20idea">Tell us what you want next</a><span>No dates promised. We ship things when they work.</span></div>
   </section>
 
   <section id="why" class="rv">
