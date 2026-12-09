@@ -379,6 +379,9 @@
       if(/^[a-z0-9-]{1,16}$/.test(v)) sessionStorage.setItem('pm_src',v);
       src=sessionStorage.getItem('pm_src')||'';
     }catch(_){}
+    // Carry the ad/bio code into the web app, so a sign-up there shows where
+    // it came from too (e.g. app/?src=ig-bio).
+    if(src) document.querySelectorAll('a[href="app/"]').forEach(function(a){a.setAttribute('href','app/?src='+encodeURIComponent(src))});
     document.querySelectorAll('form.waitlist').forEach(function(f){
       var m=f.nextElementSibling;
       f.addEventListener('submit',function(e){
