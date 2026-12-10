@@ -142,6 +142,9 @@
   .hero h1{font-size:clamp(44px,6.4vw,76px)}
   .hero .sub{font-size:21px;max-width:540px;margin-bottom:30px}
   .hero .get{margin-bottom:18px}
+  .btn.try{font-size:21px;padding:20px 38px;box-shadow:0 10px 26px rgba(45,159,90,.35)}
+  .trynote{color:var(--muted);font-size:15px;margin:10px 0 18px}
+  @media(max-width:480px){.btn.try{display:block;text-align:center;max-width:320px;margin-inline:auto;font-size:19px;padding:18px 20px}}
   .hero .small{gap:22px;font-size:15px}
   @media(max-width:480px){.hero .get{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}.hero .get .btn{text-align:center}}
   .steps3{list-style:none;padding:0;margin:6px auto 10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:760px}
@@ -166,6 +169,7 @@
   .road .card{display:flex;flex-direction:column}.road .top{display:flex;align-items:center;gap:12px}
   .road-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}
 </style>
+<script data-goatcounter="https://pointman-coaching.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="banner" id="banner" hidden></div>
@@ -180,7 +184,9 @@
       <div class="pill">Free beta · first 100 people</div>
       <h1>Your next step <em>starts here.</em></h1>
       <p class="sub">Find career paths that fit you, and a step-by-step plan to get there.</p>
-      <div class="get"><a class="btn" href="https://testflight.apple.com/join/UYXFVtMg" data-go="iphone">Get it on iPhone</a><a class="btn alt" href="app/" data-go="web">Use it on the web</a></div>
+      <a class="btn try" href="app/" data-go="web" data-goatcounter-click="try-60s-hero" data-goatcounter-title="Try it in 60 seconds (hero)">Try it in 60 seconds &rarr;</a>
+      <p class="trynote">3 quick questions. No sign-up. See career ideas that fit you.</p>
+      <div class="get"><a class="btn alt" href="https://testflight.apple.com/join/UYXFVtMg" data-go="iphone" data-goatcounter-click="iphone-hero">Get it on iPhone</a><a class="btn alt" href="app/" data-go="web" data-goatcounter-click="web-hero">Use it on the web</a></div>
       <div class="small"><a href="#join">How to install</a><a href="#demo">Watch the 2-min demo ›</a></div>
     </div>
     <div class="hero-phones" aria-hidden="true">
@@ -334,7 +340,7 @@
   <div class="cta" id="join">
     <h2>The beta is live. Try PointMan free.</h2>
     <p>Open to the first 100 people. Use the iPhone app or the web version.</p>
-    <div class="get" style="justify-content:center"><a class="btn" href="https://testflight.apple.com/join/UYXFVtMg" data-go="iphone">Get it on iPhone</a><a class="btn alt" href="app/" data-go="web">Use it on the web</a></div>
+    <div class="get" style="justify-content:center"><a class="btn" href="https://testflight.apple.com/join/UYXFVtMg" data-go="iphone" data-goatcounter-click="iphone-bottom">Get it on iPhone</a><a class="btn alt" href="app/" data-go="web" data-goatcounter-click="web-bottom">Use it on the web</a></div>
     <ol class="steps3"><li><i>1</i><span>Get Apple's free <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight app</a></span></li><li><i>2</i><span>Tap <b>Get it on iPhone</b></span></li><li><i>3</i><span>Tap <b>Accept</b>, then <b>Install</b></span></li></ol>
     <p class="note" style="margin:0 auto 18px">No code needed. If TestFlight asks for a redeem code, close it and tap Get it on iPhone again.</p>
     <p class="or">Or email me the link:</p>
