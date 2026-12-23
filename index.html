@@ -3,405 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PointMan — Know your next move</title>
+<title>PointMan: your next step starts here</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.svg">
-<meta name="theme-color" content="#2E9E5B">
+<meta name="theme-color" content="#123F28">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PointMan: your next step starts here.">
-<meta property="og:description" content="Tell PointMan what you've liked, what you're good at and what you'd rather avoid. It shows you career paths that fit and a step-by-step plan to get there.">
+<meta property="og:description" content="Find career paths that fit you, and a step-by-step plan to get there. Three quick questions, free, no sign-up.">
 <meta property="og:url" content="https://pointman-coaching.com/">
 <meta property="og:image" content="https://pointman-coaching.com/pointman-demo-v4-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="PointMan is an AI career advisor for people who don't know what they want to do yet. It learns what you've liked and what you're good at, shows you career paths that fit, and builds a plan with you.">
-<style>
-  :root{--bg:#FAF3E7;--card:#fff;--green:#2E9E5B;--green-d:#237a46;--lime:#7ED957;--char:#2B2A28;--text:#2B2A28;--muted:#5a544d;--soft:#EFE6D4;--line:#E6DCC8}
-  @media (prefers-color-scheme:dark){:root{--bg:#1C1B1A;--card:#282623;--text:#F5EFE6;--muted:#B0A899;--soft:#2f2c28;--line:#3a3733}}
-  *{box-sizing:border-box}html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
-  nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-  nav .links{display:flex;gap:26px;align-items:center}
-  nav .links a.l{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
-  @media(max-width:700px){nav .links{gap:14px}nav .links a.l{display:none}nav .links a.l.rm{display:inline}nav .links .btn.ghost{padding:8px 14px;font-size:15px;white-space:nowrap}.logo{font-size:19px;gap:8px}nav{gap:12px}}@media(max-width:374px){.logo b{display:none}}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.3px;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",sans-serif}.logo img{border-radius:10px}.logo span{color:var(--green)}
-  .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;border:0;font-size:16px;cursor:pointer;transition:transform .15s,background .15s;font-family:inherit}
-  .btn:hover{background:var(--green-d);transform:translateY(-2px)}
-  .btn:disabled{opacity:.7;transform:none}
-  .btn.beta{margin:6px 0 4px}.or{color:var(--muted);font-size:15px;margin:14px 0 10px}
-  .get{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.get .btn{padding:16px 28px;font-size:17px}.get .btn.alt{background:var(--card);color:var(--green);border:2px solid var(--green)}.tfsteps{text-align:left;display:inline-block;margin:2px 0 6px;padding-left:22px;color:var(--text);font-size:15px;line-height:1.6}.tfsteps a{color:var(--green);font-weight:700}.tfnote{color:var(--muted);font-size:13px;margin:0 0 18px}.or{color:var(--muted);font-size:15px;font-weight:600;margin:6px 0 10px}
-  @media(max-width:860px){.get{justify-content:center}}
-  .btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green);padding:10px 20px}
-  .tfnote a{color:var(--green)}
-  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 48px}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;padding-top:36px}.hero .sub{margin-inline:auto}.hero form{justify-content:center;margin-inline:auto}.hero .small{justify-content:center}}
-  .pill{display:inline-block;background:var(--soft);color:var(--green-d);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
-  @media(prefers-color-scheme:dark){.pill{color:var(--lime)}}
-  h1{font-size:clamp(38px,5.4vw,62px);line-height:1.03;margin:0 0 18px;letter-spacing:-1.8px}
-  h1 em{font-style:normal;color:var(--green);position:relative;z-index:0}
-  h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--lime);opacity:.45;z-index:-1;border-radius:6px}
-  .sub{max-width:520px;color:var(--muted);font-size:20px;margin:0 0 26px}
-  .signup{display:flex;gap:10px;flex-wrap:wrap;max-width:500px}
-  .signup input{flex:1 1 220px;min-width:0;padding:15px 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit}
-  .signup input:focus{outline:none;border-color:var(--green)}
-  @media(max-width:480px){.signup{flex-direction:column}.signup input{flex:none;width:100%}.signup .btn{width:100%}}
-  .form-msg{margin-top:12px;font-weight:700;min-height:1.6em}
-  .device{flex-basis:100%;display:flex;align-items:center;gap:8px;border:0;margin:0 0 2px;padding:0;color:var(--muted);font-size:15px;font-weight:600}
-  .device legend{float:left;margin-right:4px;padding:0}
-  .device label{position:relative;cursor:pointer}
-  .device input{position:absolute;opacity:0;width:1px;height:1px}
-  .device span{display:inline-block;padding:9px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--text);transition:border-color .15s,background .15s}
-  .device input:checked+span{border-color:var(--green);background:var(--green);color:#fff}
-  .device input:focus-visible+span{outline:3px solid var(--lime);outline-offset:2px}
-  @media(max-width:860px){.hero .device{justify-content:center}}
-  .cta .device{justify-content:center;color:#fff}
-  .cta .device span{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
-  .cta .device input:checked+span{background:#fff;border-color:#fff;color:var(--green-d)}
-  .soon{margin-top:14px;color:var(--muted);font-size:15px;font-weight:600}
-  .small{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-weight:600;margin-top:4px}
-  .small a{color:var(--green);text-decoration:none}
-  .phone{width:250px;background:#111;border-radius:40px;padding:9px;box-shadow:0 24px 60px rgba(0,0,0,.28);flex:none}
-  .phone img{display:block;width:100%;border-radius:32px}
-  .hero-phones{position:relative;height:540px;display:flex;justify-content:center}
-  .hero-phones .phone{position:absolute;top:10px}
-  .hero-phones .p1{transform:rotate(-6deg) translate(-62px,24px);z-index:1}
-  .hero-phones .p2{transform:rotate(5deg) translate(62px,-4px);z-index:2}
-  @media(max-width:860px){.hero-phones{height:400px}.phone{width:180px;border-radius:32px;padding:7px}.phone img{border-radius:26px}.hero-phones .p1{transform:rotate(-6deg) translate(-52px,20px)}.hero-phones .p2{transform:rotate(5deg) translate(52px,-6px)}}
-  .strip{background:var(--green);color:#fff;padding:18px 0;overflow:hidden;white-space:nowrap}
-  .strip div{display:inline-block;animation:slide 32s linear infinite;font-weight:700;font-size:18px}
-  .strip span{margin:0 28px;opacity:.95}.strip i{font-style:normal;color:var(--lime)}
-  @keyframes slide{to{transform:translateX(-50%)}}
-  section{padding:76px 0}
-  .eyebrow{color:var(--green);font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
-  h2{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 14px;letter-spacing:-1px}
-  .lead{color:var(--muted);font-size:19px;max-width:660px;margin:0}
-  .video{margin:36px auto 0;max-width:860px;aspect-ratio:16/9;background:var(--char);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.2);overflow:hidden;position:relative}
-  .video video{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .problem-band{background:#1F1E1C;color:#F5EFE6;padding:96px 0 104px}
-  @media(prefers-color-scheme:dark){.problem-band{background:#141312;border-block:1px solid #2f2c28}}
-  .problem-band .eyebrow{color:var(--lime)}
-  .problem-band h2{font-size:clamp(36px,6vw,72px);line-height:1.02;letter-spacing:-2px;max-width:900px;margin:0 0 22px}
-  .problem-band h2 em{font-style:normal;color:var(--lime)}
-  .problem-band .lead{color:#C9C1B4;font-size:clamp(19px,2.2vw,23px);max-width:720px}
-  .problem{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:56px;border-top:1px solid #3a3733}
-  .problem>div{padding:32px 28px 8px 0}
-  .problem h3{font-size:clamp(24px,2.6vw,30px);margin:0 0 10px;letter-spacing:-.5px}.problem p{margin:0;color:#C9C1B4;font-size:18px}
-  .problem .no{font-size:15px;font-weight:800;letter-spacing:.1em;color:var(--lime);margin-bottom:14px}
-  .problem-band .punch{margin:56px 0 0;font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-.5px;max-width:820px}
-  .problem-band .punch span{color:var(--lime)}
-  .flow{display:grid;gap:56px;margin-top:44px}
-  .flow-row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .flow-row:nth-child(even) .flow-media{order:-1}
-  @media(max-width:760px){.flow-row{grid-template-columns:1fr;gap:24px}.flow-row:nth-child(even) .flow-media{order:0}}
-  .flow-no{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--char);color:#FAF3E7;font-weight:800;margin-bottom:14px}
-  @media(prefers-color-scheme:dark){.flow-no{background:var(--lime);color:#1C1B1A}}
-  .flow h3{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 10px;letter-spacing:-.5px}
-  .flow p{margin:0;color:var(--muted);font-size:18px;max-width:460px}
-  .flow-media{display:flex;justify-content:center}
-  .mock{width:100%;max-width:380px;background:var(--card);border-radius:24px;padding:22px;box-shadow:0 10px 34px rgba(0,0,0,.08)}
-  .mock .q{font-weight:700;font-size:18px;margin:0 0 14px;line-height:1.3}
-  .mock .lbl{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--green);text-transform:uppercase;margin:14px 0 8px}
-  .mock .lbl.avoid{color:#c9775f}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{padding:6px 12px;border:1.5px solid var(--green);border-radius:999px;font-size:14px}
-  .chip.on{background:var(--green);color:#fff;font-weight:600}
-  .chip.x{border-color:#c9775f}.chip.x.on{background:#c9775f;border-color:#c9775f}
-  .job{border:1.5px solid var(--line);border-radius:18px;padding:18px;position:relative;background:var(--bg)}
-  .job .field{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
-  .job h4{margin:4px 0 8px;font-size:22px;letter-spacing:-.3px}
-  .job p{font-size:15px;margin:0 0 8px}
-  .job .why{color:var(--text);font-weight:600}
-  .swipe{display:flex;justify-content:space-between;margin-top:14px;gap:10px}
-  .swipe span{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:700;font-size:15px}
-  .swipe .no{border:1.5px solid var(--line);color:var(--muted)}
-  .swipe .yes{background:var(--green);color:#fff}
-  .bubble{border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.45;max-width:88%;margin-bottom:10px}
-  .bubble.me{background:var(--green);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
-  .bubble.ai{background:var(--soft);border-bottom-left-radius:6px}
-  .thought{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--green);border:1.5px dashed var(--green);border-radius:999px;padding:8px 14px;width:fit-content}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:32px}
-  .card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 2px 14px rgba(0,0,0,.06);transition:transform .2s}
-  .card:hover{transform:translateY(-5px)}
-  .card h3{margin:14px 0 6px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:16px}
-  .ico{width:46px;height:46px;border-radius:14px;background:var(--green);display:grid;place-items:center}
-  .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .shots{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:44px}
-  .shot{text-align:center;max-width:250px}.shot h3{margin:18px 0 4px;font-size:19px}.shot p{margin:0;color:var(--muted);font-size:15px}
-  @media(max-width:600px){.shot .phone{width:220px;margin:0 auto}}
-  .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:32px;border-radius:22px}
-  table{min-width:520px;width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.06)}
-  th,td{padding:16px 20px;text-align:left;border-bottom:1px solid var(--soft);font-size:16px}
-  th{font-size:15px;color:var(--muted)}th.us{color:#fff;background:var(--green)}td.us{background:color-mix(in srgb,var(--green) 10%,transparent);font-weight:600}
-  tr:last-child td{border-bottom:0}
-  @media(max-width:600px){th,td{padding:12px 12px;font-size:14px}}
-  .founder{color:var(--muted);font-size:18px;max-width:640px;margin:0}
-  .founder+.founder{margin-top:14px}
-  details{background:var(--card);border-radius:16px;padding:18px 22px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-  summary{cursor:pointer;font-weight:700;font-size:17px}details p{margin:10px 0 0;color:var(--muted)}
-  .hero h1{font-size:clamp(44px,6.4vw,76px)}
-  .hero .sub{font-size:21px;max-width:540px;margin-bottom:30px}
-  .hero .get{margin-bottom:18px}
-  .btn.try{font-size:21px;padding:20px 38px;box-shadow:0 10px 26px rgba(45,159,90,.35)}
-  .trynote{color:var(--muted);font-size:15px;margin:10px 0 18px}
-  @media(max-width:480px){.btn.try{display:block;text-align:center;max-width:320px;margin-inline:auto;font-size:19px;padding:18px 20px}}
-  .hero .small{gap:22px;font-size:15px}
-  @media(max-width:480px){.hero .get{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}.hero .get .btn{text-align:center}}
-  .steps3{list-style:none;padding:0;margin:6px auto 10px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:760px}
-  .steps3 li{background:rgba(255,255,255,.14);border-radius:16px;padding:10px 14px;font-size:15px;display:flex;align-items:center;gap:10px;text-align:left}
-  .steps3 li>i{font-style:normal;font-weight:800;display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--green-d);font-size:14px}
-  .steps3 a,.cta .note a{color:#fff}
-  .cta{background:var(--green);color:#fff;border-radius:32px;text-align:center;padding:64px 24px;margin:20px 0 60px;position:relative;overflow:hidden}
-  .cta h2{color:#fff}.cta p{opacity:.93;max-width:520px;margin:0 auto 24px}
-  .cta .signup{margin:0 auto;justify-content:center}
-  .cta .signup input{border-color:transparent;background:#fff;color:#2B2A28}
-  .cta .btn{background:var(--char);color:#FAF3E7}
-  .cta .btn.alt{background:#fff;color:var(--green-d);border-color:#fff}.cta .or{color:#fff;opacity:.9}
-  .note{font-size:14px;opacity:.85;margin-top:14px}
-  .banner{background:var(--green);color:#fff;text-align:center;padding:14px 20px;font-weight:600}
-  .banner[hidden]{display:none}
-  footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 44px}
-  footer a{color:inherit}
-  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.strip div{animation:none}html{scroll-behavior:auto}}
-  .soon-tag{display:inline-block;margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green-d);background:var(--soft);padding:4px 10px;border-radius:999px}
-  @media(prefers-color-scheme:dark){.soon-tag{color:var(--lime)}}
-  .road .card{display:flex;flex-direction:column}.road .top{display:flex;align-items:center;gap:12px}
-  .road-cta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}
-</style>
+<meta name="description" content="Find career paths that fit you, and a step-by-step plan to get there. Three quick questions, free, no sign-up.">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 <script data-goatcounter="https://pointman-coaching.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
-<div class="banner" id="banner" hidden></div>
-<header class="top"><div class="wrap"><nav>
-  <div class="logo"><img src="logo.svg" alt="" width="36" height="36"><b style="font-weight:inherit">Point<span>Man</span></b></div>
-  <div class="links"><a class="l" href="#how">How it works</a><a class="l rm" href="roadmap.html">Roadmap</a><a class="l" href="#why">Why PointMan</a><a class="l" href="#faq">FAQ</a><a class="btn ghost" href="#join">Waitlist</a></div>
-</nav></div></header>
-
-<div class="wrap">
-  <div class="hero">
-    <div>
-      <div class="pill">Full app coming soon · free beta open now</div>
-      <h1>Your next step <em>starts here.</em></h1>
-      <p class="sub">Find career paths that fit you, and a step-by-step plan to get there.</p>
-      <a class="btn try" href="app/" data-go="web" data-goatcounter-click="try-60s-hero" data-goatcounter-title="Try it in 60 seconds (hero)">Try it in 60 seconds &rarr;</a>
-      <p class="trynote">3 quick questions. No sign-up. See career ideas that fit you.</p>
-      <div class="get"><a class="btn alt" href="#join" data-goatcounter-click="waitlist-hero">Join the waitlist for the full app</a></div>
-      <div class="small"><a href="#beta">Try the free beta now</a><a href="#demo">Watch the 2-min demo ›</a></div>
-    </div>
-    <div class="hero-phones" aria-hidden="true">
-      <div class="phone p1"><img src="shot-home.png" alt=""></div>
-      <div class="phone p2"><img src="shot-guide.png" alt=""></div>
-    </div>
+<div class="banner" id="banner" role="status" hidden></div>
+<header class="dark">
+<div class="top"><div class="in"><nav aria-label="Main">
+  <a class="logo" href="index.html" aria-label="PointMan home"><img src="logo.svg" alt="" width="36" height="36"><span>PointMan</span></a>
+  <div class="links"><a href="how-it-works.html">How it works</a><a class="wide" href="#demo">Watch the demo</a><a class="wide" href="#faq">FAQ</a><a class="btn white" href="app/#/signin">Sign in</a></div>
+</nav></div></div>
+<div class="band hero"><div class="in two mid">
+  <div>
+    <h1>Your next step starts here.</h1>
+    <p class="sub">Find career paths that fit you, and a step-by-step plan to get there.</p>
+    <a class="btn white" href="app/" data-goatcounter-click="try-hero">Try it in 60 seconds</a>
+    <p class="hint">Three questions. Free, no sign-up.</p>
   </div>
-</div>
-
-<div class="strip" aria-hidden="true"><div>
-  <span>Swipe through career paths <i>●</i></span><span>A step-by-step guide made for you <i>●</i></span><span>An advisor that remembers you <i>●</i></span><span>Talk it through out loud <i>●</i></span><span>Start from your resume <i>●</i></span>
-  <span>Swipe through career paths <i>●</i></span><span>A step-by-step guide made for you <i>●</i></span><span>An advisor that remembers you <i>●</i></span><span>Talk it through out loud <i>●</i></span><span>Start from your resume <i>●</i></span>
+  <article class="sheet" aria-label="Example career idea">
+    <h2>Biomedical equipment technician</h2>
+    <p class="why">You like building and fixing things and caring for people, and you'd rather not sit at a desk all day.</p>
+    <section><h3 class="lab">Typical pay</h3><p class="pay">$62,630</p><div class="range" aria-hidden="true"><i></i><b></b></div><p class="ends"><span>Half earn $48,100</span><span>to $79,440</span></p></section>
+    <section><h3 class="lab">Jobs open now</h3><p><b>Biomedical technician I</b>, hospital, entry level<br><b>Equipment repair technician</b>, on site</p></section>
+    <section><h3 class="lab">Try this week</h3><p>Watch a hospital equipment tech walk through a normal day.</p></section>
+    <p class="fine">Example with sample job listings. Pay is US median, BLS May 2024.</p>
+  </article>
 </div></div>
+</header>
 
-<section class="problem-band">
-  <div class="wrap rv">
-    <p class="eyebrow">The problem</p>
-    <h2>Your career is the biggest decision you'll make. <em>Most people make it alone.</em></h2>
-    <p class="lead">Whether you're picking a major, hunting for your first job or thinking about a change, each choice shapes the next. The help on offer wasn't built for a decision that big.</p>
-    <div class="problem">
-      <div><div class="no">01 · Quizzes</div><h3>They ask what you want, then stop.</h3><p>"Which industry interests you?" is the question you came here to answer. Quizzes never ask why, or help you build a plan to get there.</p></div>
-      <div><div class="no">02 · One-off advising</div><h3>One meeting, then nothing.</h3><p>A single appointment, then you're on your own until who knows what's next.</p></div>
-      <div><div class="no">03 · Forgotten context</div><h3>Every time, from scratch.</h3><p>Nobody remembers you as well as you do, so the advice comes from someone who doesn't really know where you want to go.</p></div>
-    </div>
-    <p class="punch">So people guess, switch paths, and stay unsure. <span>PointMan starts with what you already know about yourself.</span></p>
+<main>
+<section class="band" id="why"><div class="in">
+  <h2 style="max-width:21ch">Your career is a big decision. Most people make it alone.</h2>
+  <ul class="three">
+    <li><h3>Quizzes stop at a label</h3><p>They ask which industry interests you, which is the question you came to answer.</p></li>
+    <li><h3>One meeting isn't a plan</h3><p>A single advising appointment ends, and you're on your own until the next one.</p></li>
+    <li><h3>PointMan stays with you</h3><p>It starts from what you already know about yourself, remembers it, and turns it into steps.</p></li>
+  </ul>
+</div></section>
+
+<section class="band mist" id="how"><div class="in two mid">
+  <div>
+    <h2>Pick a path. Get the steps.</h2>
+    <p class="big" style="margin-top:18px">PointMan turns the career you choose into a checklist sized to the hours you have each week, and an advisor that remembers you helps you through it.</p>
+    <a class="more" href="how-it-works.html" data-goatcounter-click="see-how">See how it works</a>
   </div>
-</section>
+  <div class="sheet">
+    <h3>This week</h3>
+    <ul class="checks"><li class="done">Watch a hospital equipment tech's day</li><li class="done">Compare two local certificate programs</li><li>Message one person who does the job</li><li>Save three entry-level postings</li></ul>
+    <p class="fine">Example plan</p>
+  </div>
+</div></section>
 
-<div class="wrap">
+<section class="band" id="demo"><div class="in">
+  <h2>See PointMan in use</h2>
+  <video src="pointman-demo-v4.mp4" poster="pointman-demo-v4-poster.jpg" controls playsinline preload="metadata" aria-label="PointMan demo video"></video>
+</div></section>
 
-  <section id="how">
-    <div class="rv">
-      <p class="eyebrow">How it works</p>
-      <h2>From "I have no idea" to a plan.</h2>
-      <p class="lead">No forms about dream industries. You answer questions you can actually answer, and PointMan does the connecting.</p>
-    </div>
-    <div class="flow">
-      <div class="flow-row rv">
-        <div>
-          <div class="flow-no">1</div>
-          <h3>Tell it what you've liked and what you're good at</h3>
-          <p>Classes, jobs, hobbies, the things you'd rather avoid, and your skills. Tap chips or add your own. Upload a resume to skip ahead.</p>
-        </div>
-        <div class="flow-media" aria-hidden="true">
-          <div class="mock">
-            <p class="q">What have you done that you actually liked?</p>
-            <div class="lbl">Classes or subjects</div>
-            <div class="chips"><span class="chip on">✓ History or government</span><span class="chip">Math or numbers</span><span class="chip on">✓ Writing</span></div>
-            <div class="lbl">Jobs, activities or hobbies</div>
-            <div class="chips"><span class="chip on">✓ Debate</span><span class="chip">Volunteering</span><span class="chip">Running a club</span></div>
-            <div class="lbl avoid">Things you'd rather avoid</div>
-            <div class="chips"><span class="chip x on">✕ Sitting at a desk all day</span><span class="chip x">Cold calling</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="flow-row rv">
-        <div>
-          <div class="flow-no">2</div>
-          <h3>Swipe through career paths that fit</h3>
-          <p>PointMan suggests specific careers to explore, says what the work is like day to day and why it fits you. Every swipe sharpens the next round.</p>
-        </div>
-        <div class="flow-media" aria-hidden="true">
-          <div class="mock">
-            <div class="job">
-              <div class="field">Government</div>
-              <h4>Campaign Field Organizer</h4>
-              <p>Recruits volunteers and talks with voters at doors and events.</p>
-              <p class="why">You liked debate and government, and you'd rather not sit at a desk all day.</p>
-            </div>
-            <div class="swipe"><span class="no">Not for me</span><span class="yes">Interested</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="flow-row rv">
-        <div>
-          <div class="flow-no">3</div>
-          <h3>Get a plan, then keep talking</h3>
-          <p>A short guide turns your pick into steps you can take this week. Your advisor remembers all of it, so every chat builds on the last.</p>
-        </div>
-        <div class="flow-media" aria-hidden="true">
-          <div class="mock">
-            <div class="bubble me">I have an interview Thursday for the field organizer job. Where do I start?</div>
-            <div class="bubble ai">You mentioned debate and running a voter drive. Lead with those. Let's draft three answers tonight.</div>
-            <div class="thought">＋ Branch a Thought: Grad school?</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band dark"><div class="in two story">
+  <h2>Built by people who needed it</h2>
+  <div><p>When we got out of the military, we had no direction. Everywhere we turned, people had ideas for us, but they weren't our ideas, and taking that first step on our own felt impossible.</p><p>It's not someone on the outside looking in. It's not a quiz result. It's you figuring out the first step to your own story.</p></div>
+</div></section>
 
-  <section id="demo" class="rv" style="text-align:center">
-    <p class="eyebrow">See it in action</p>
-    <h2>Two minutes. One clear next step.</h2>
-    <div class="video">
-      <video src="pointman-demo-v4.mp4" poster="pointman-demo-v4-poster.jpg" controls playsinline preload="metadata"></video>
-    </div>
-  </section>
-
-  <section class="rv">
-    <p class="eyebrow">What's inside</p>
-    <h2>Everything for your next move.</h2>
-    <div class="grid">
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Paths for you</h3><p>Career ideas picked for you, one card at a time. Swipe right on what sounds good.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><path d="M16 15l2 2 3-4"/></svg></div><h3>Guides</h3><p>A few adaptive questions turn into a personal plan with steps you can check off. Redo it whenever things change.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Always has time for you</h3><p>It's right there in your pocket whenever an idea hits, at 2 pm or 2 am. And it already knows your profile and what you said last week.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M6 12h4a4 4 0 0 0 4-4V8M14 12h2"/></svg></div><h3>Thoughts</h3><p>Branch a side conversation for one big question, then bring the takeaways back to your main chat.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Talk mode</h3><p>Think out loud. Speak your question and hear the answer, hands free.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15l3-3 3 3"/></svg></div><h3>Start from your resume</h3><p>Upload it and PointMan fills in what it can, so you answer fewer questions.</p></div>
-    </div>
-    <div class="shots">
-      <div class="shot"><div class="phone"><img src="shot-home.png" alt="PointMan home screen with profile progress and career recommendation" loading="lazy"></div><h3>Your home base</h3><p>Progress, recommendation and next steps in one place.</p></div>
-      <div class="shot"><div class="phone"><img src="shot-guide.png" alt="A guide question card" loading="lazy"></div><h3>Guides</h3><p>Answer a few questions, or explain in your own words.</p></div>
-      <div class="shot"><div class="phone"><img src="shot-chat.png" alt="Chat with the PointMan advisor" loading="lazy"></div><h3>Your advisor</h3><p>Ask anything. It already knows you.</p></div>
-    </div>
-  </section>
-
-  <section id="why" class="rv">
-    <p class="eyebrow">Why PointMan</p>
-    <h2>Not another career quiz.</h2>
-    <div class="tbl"><table>
-      <tr><th></th><th>Typical career quiz</th><th>One-off advising</th><th class="us">PointMan</th></tr>
-      <tr><td>Works if you have no idea yet</td><td>Rarely</td><td>Sometimes</td><td class="us">That's the point</td></tr>
-      <tr><td>Specific career paths, not vague categories</td><td>No</td><td>Sometimes</td><td class="us">Yes</td></tr>
-      <tr><td>Remembers past chats</td><td>No</td><td>Notes, maybe</td><td class="us">Yes</td></tr>
-      <tr><td>Available when you need it</td><td>Yes</td><td>By appointment</td><td class="us">Any time</td></tr>
-      <tr><td>Gets sharper as you grow</td><td>No</td><td>Sometimes</td><td class="us">Redo your guide any time</td></tr>
-    </table></div>
-  </section>
-
-  <section class="rv">
-    <p class="eyebrow">Why we built it</p>
-    <h2>Built by people who needed it.</h2>
-    <p class="founder">When we got out of the military, we had no direction. We didn't know what we wanted to do. Everywhere we turned, people had ideas for us, but they weren't our ideas, and taking that first step on our own felt impossible.</p>
-    <p class="founder">A counselor or a mentor can know their stuff and still not know what <em>you</em> want. PointMan is different. You talk through what you've liked, what you're good at and where you want to go, and it helps you plan the steps. It's not someone on the outside looking in. It's not a quiz result. It's you figuring out the first step to your own story.</p>
-    <p class="founder">We're building it with feedback from people like you, so every beta tester shapes what comes next.</p>
-  </section>
-
-  <section id="faq" class="rv">
-    <p class="eyebrow">FAQ</p>
-    <h2>Questions, answered.</h2>
-    <details><summary>I have no idea what I want to do. Is this still for me?</summary><p>Yes, that's who it's built for. You never have to name an industry or a dream job. PointMan works from what you've liked, what you're good at and what you'd rather avoid.</p></details>
+<section class="band" id="faq"><div class="in two">
+  <div>
+    <h2>Start with three questions</h2>
+    <p style="margin-top:24px"><a class="btn" href="app/" data-goatcounter-click="try-bottom">Try it in 60 seconds</a></p>
+  </div>
+  <div>
+    <details open><summary>I have no idea what I want to do. Is this still for me?</summary><p>Yes, that's who it's built for. You never have to name an industry or a dream job.</p></details>
     <details><summary>Who is PointMan for?</summary><p>Anyone figuring out what's next: people choosing what to study, looking for a first job, or ready for a change.</p></details>
-    <details><summary>Does it remember me?</summary><p>Yes. PointMan keeps your profile and conversation history so advice builds on what you've already shared.</p></details>
-    <details><summary>What is a guide?</summary><p>A short adaptive question session that turns into a personal plan with concrete steps. You can make a new one any time.</p></details>
-    <details><summary>When can I try it?</summary><p>The full app is coming to the App Store soon. <a href="#join">Join the waitlist</a> and we'll email you the day it's out. Can't wait? The free beta is open now for the first 100 people. On iPhone, install Apple's free TestFlight app, then <a href="https://testflight.apple.com/join/UYXFVtMg">tap this link</a> and tap Accept, then Install. No code needed. On Android or a computer, <a href="app/">use the web version</a>.</p></details>
-    <details><summary>Is there an Android app?</summary><p>An Android app is coming soon. Until then, PointMan has a web version that works on Android phones and computers. <a href="app/">Open the web version</a>.</p></details>
-    <details><summary>How much does it cost?</summary><p>It's free during the beta.</p></details>
+    <details><summary>How much does it cost?</summary><p>It's free during the beta, which is open to the first 100 people.</p></details>
+    <details><summary>Does it work on Android or a computer?</summary><p>Yes. Use PointMan in your browser. On iPhone you can use the browser or install the beta app.</p></details>
+    <details><summary>When is the full app coming out?</summary><p>The full app is coming to the App Store soon. Join the waitlist and we'll email you the day it's out. The free beta is open now.</p></details>
     <details><summary>What happens to my information?</summary><p>Your profile and chats are used only to give you better career advice. We don't sell your data, and you can delete your account from inside the app.</p></details>
-  </section>
-
-  <div class="cta" id="join">
-    <h2>Get the full app when it launches.</h2>
-    <p>Join the waitlist and we'll email you the day PointMan is on the App Store.</p>
-    <form class="signup waitlist">
-      <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
-      <button class="btn" type="submit">Join the waitlist</button>
-    </form>
-    <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
-    <div class="note">No spam. Just launch news. Unsubscribe anytime. By signing up you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.</div>
-
-    <div id="beta" style="margin-top:36px">
-    <h2>Can't wait? Try the free beta now.</h2>
-    <p>Open to the first 100 people. Use it on the web, or on iPhone.</p>
-    <div class="get" style="justify-content:center"><a class="btn" href="app/" data-go="web" data-goatcounter-click="web-bottom">Use it on the web</a><a class="btn alt" href="https://testflight.apple.com/join/UYXFVtMg" data-go="iphone" data-goatcounter-click="iphone-bottom">Get it on iPhone</a></div>
-    <ol class="steps3"><li><i>1</i><span>Get Apple's free <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight app</a></span></li><li><i>2</i><span>Tap <b>Get it on iPhone</b></span></li><li><i>3</i><span>Tap <b>Accept</b>, then <b>Install</b></span></li></ol>
-    <p class="note" style="margin:0 auto">iPhone steps. No code needed. If TestFlight asks for a redeem code, close it and tap Get it on iPhone again.</p>
-    </div>
   </div>
-  <footer>© 2026 Pointman Coaching LLC · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="roadmap.html">Roadmap</a> · <a href="privacy.html#contact">Contact</a> · <a href="https://www.instagram.com/pointman_coaching/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@pointman_coaching" rel="noopener">TikTok</a></footer>
-</div>
-<script>
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</div></section>
 
-  // People land here after tapping the confirmation link in their sign-up email.
-  (function(){
-    var h=location.hash.slice(1), q=location.search.slice(1), b=document.getElementById('banner');
-    var p=new URLSearchParams(h||q);
-    if(p.get('error')||p.get('error_code')){
-      b.textContent='That link has expired or was already used. Open PointMan on your iPhone and sign in, or request a new link.';
-    } else if(p.get('access_token')||p.get('code')||p.get('type')==='signup'){
-      b.textContent='Your email is confirmed. Open PointMan on your iPhone and sign in.';
-    } else return;
-    b.hidden=false;
-    history.replaceState(null,'',location.pathname);
-  })();
-
-  // Waitlist for the full app (bottom form): saves the email through the PointMan backend.
-  // Ad tracking: a link like pointman-coaching.com/?src=ig-a puts "ig-a:" in front
-  // of the source, so the waitlist table shows which ad each sign-up came from.
-  // Kept for the browser tab, so it still counts if they scroll or reload first.
-  (function(){
-    var ENDPOINT='https://qungmktbqcsebmmdpqvy.supabase.co/functions/v1/join-waitlist';
-    var src='';
-    try{
-      var q=new URLSearchParams(location.search), v=(q.get('src')||q.get('utm_content')||'').toLowerCase();
-      if(/^[a-z0-9-]{1,16}$/.test(v)) sessionStorage.setItem('pm_src',v);
-      src=sessionStorage.getItem('pm_src')||'';
-    }catch(_){}
-    // Carry the ad/bio code into the web app, so a sign-up there shows where
-    // it came from too (e.g. app/?src=ig-bio).
-    if(src) document.querySelectorAll('a[href="app/"]').forEach(function(a){a.setAttribute('href','app/?src='+encodeURIComponent(src))});
-    document.querySelectorAll('form.waitlist').forEach(function(f){
-      var m=f.nextElementSibling;
-      f.addEventListener('submit',function(e){
-        e.preventDefault();
-        var btn=f.querySelector('button'), email=f.email.value.trim();
-        btn.disabled=true; m.textContent='Adding you...';
-        fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,source:(src?src+':':'')+'landing'})})
-          .then(function(r){ if(!r.ok) throw new Error(r.status); f.reset(); m.textContent="You're on the waitlist! We'll email you when the full app is out. If you don't see our email, check your spam folder."; })
-          .catch(function(){ m.textContent='Something went wrong. Please try again in a minute.'; })
-          .finally(function(){ btn.disabled=false; });
-      });
-    });
-  })();
-</script>
+<section class="band mist" id="join"><div class="in two">
+  <div>
+    <h2>Get the full app when it launches</h2>
+    <form class="waitlist" style="margin-top:24px"><label for="email">Email me when the iPhone app is on the App Store</label><input id="email" type="email" name="email" placeholder="you@email.com" autocomplete="email" required><button class="btn ink" type="submit">Join the waitlist</button></form>
+    <div class="form-msg" role="status" aria-live="polite"></div>
+    <p class="fine">No spam. Just launch news. Unsubscribe anytime. By signing up you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy policy</a>.</p>
+  </div>
+  <div id="beta">
+    <h2>Or use the free beta now</h2>
+    <div class="get"><a class="btn" href="app/" data-goatcounter-click="web-bottom">Use it on the web</a><a class="btn line" href="https://testflight.apple.com/join/UYXFVtMg" data-goatcounter-click="iphone-bottom">Get it on iPhone</a></div>
+    <ol class="steps" aria-label="iPhone steps"><li><span>Get Apple's free <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight app</a></span></li><li><span>Tap <b>Get it on iPhone</b></span></li><li><span>Tap <b>Accept</b>, then <b>Install</b></span></li></ol>
+    <p class="fine">Those steps are for iPhone. No code needed. If TestFlight asks for a redeem code, close it and tap Get it on iPhone again.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><span>© 2026 Pointman Coaching LLC</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="roadmap.html">Roadmap</a><a href="privacy.html#contact">Contact</a><a href="https://www.instagram.com/pointman_coaching/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@pointman_coaching" rel="noopener">TikTok</a></div></footer>
+<script src="site.js"></script>
 </body>
 </html>
